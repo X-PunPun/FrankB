@@ -1,0 +1,75 @@
+.app-wrap {
+  max-width: 1320px;
+}
+
+.fx-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 12px 16px;
+  background: #f8fafc;
+}
+
+.fx-box:focus-within {
+  border-color: #198754;
+  background: #ffffff;
+}
+
+.currency-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 220px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.flag-emoji {
+  font-size: 1.35rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.swap-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background: #9ae870;
+  color: #0f291e;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 41, 30, 0.14);
+}
+
+.swap-btn:hover {
+  background: #84dc57;
+}
+
+.chart-container {
+  position: relative;
+  height: 330px;
+}
+
+.sidebar-card {
+  min-height: 620px;
+  max-height: 780px;
+}
+
+@media (max-width: 991px) {
+  .sidebar-card {
+    min-height: auto;
+    max-height: 420px;
+  }
+
+  .currency-picker {
+    min-width: 150px;
+  }
+}
