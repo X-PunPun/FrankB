@@ -144,15 +144,34 @@ namespace AspFrankB.Controllers
 
         [HttpGet("convert")]
         [AllowAnonymous]
-        public async Task<IActionResult> Convert(
-            [FromQuery] string baseCur,
-            [FromQuery] string targetCur,
-            [FromQuery] decimal amount,
-            [FromQuery] DateTime? date,
-            CancellationToken ct)
+        public async Task<IActionResult> Convert([FromQuery] string baseCur, [FromQuery] string targetCur, [FromQuery] decimal amount, [FromQuery] DateTime? date, CancellationToken ct)
         {
-            var result = await _service.ConvertAsync(baseCur, targetCur, amount, date, ct);
-            return result is null ? NotFound("No se encontró tasa para el par solicitado.") : Ok(result);
+            var result = await _service.ConvertOrValidateAsync(baseCur, targetCur, amount, date, ct);
+            if (result.InvalidAmount)
+                return BadRequest(new { message = result.Message });
+            if (result.NotFound || result.Data is null)
+                return NotFound(new { message = result.Message });
+
+            return Ok(result.Data);
+        }
+
+        [HttpGet("history")]
+        [AllowAnonymous]
+        public async Task<IActionResult> GetHistory([FromQuery] string baseCur, [FromQuery] string targetCur, [FromQuery] DateTime start, [FromQuery] DateTime end, [FromQuery] bool autoSyncIfEmpty = false, CancellationToken ct = default)
+        {
+            if (end.Date < start.Date)
+                return BadRequest(new { message = "La fecha 'end' no puede ser menor que 'start'." });
+
+            var series = await _service.GetHistorySeriesAsync(baseCur, targetCur, start, end, autoSyncIfEmpty, ct);
+            return Ok(series);
+        }
+
+        [HttpGet("overview")]
+        [AllowAnonymous]
+        public async Task<IActionResult> GetOverview([FromQuery] string baseCur, [FromQuery] string? quotes, CancellationToken ct = default)
+        {
+            var overview = await _service.GetBaseOverviewAsync(baseCur, quotes, ct);
+            return Ok(overview);
         }
 
         // Sincronización histórica desde Frankfurter v2

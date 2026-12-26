@@ -71,6 +71,14 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AngularLocal", policy =>
+        policy.WithOrigins("http://localhost:4200", "https://localhost:4200")
+              .AllowAnyHeader()
+              .AllowAnyMethod());
+});
+
 var app = builder.Build();
 
 // 6. Pipeline HTTP
@@ -111,6 +119,8 @@ app.Use(async (context, next) =>
         });
     }
 });
+
+app.UseCors("AngularLocal");
 
 app.UseAuthentication();
 app.UseAuthorization();

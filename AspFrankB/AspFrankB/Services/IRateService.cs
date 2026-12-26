@@ -40,5 +40,25 @@ namespace AspFrankB.Services
         Task<RateMinMaxDto> GetMinMaxAsync(string baseCur, string targetCur, DateTime start, DateTime end, CancellationToken ct = default);
         Task<RateComparisonDto?> CompareAsync(string baseCur, string targetCur, DateTime previousDate, DateTime currentDate, CancellationToken ct = default);
         Task<RateConversionDto?> ConvertAsync(string baseCur, string targetCur, decimal amount, DateTime? date = null, CancellationToken ct = default);
+
+        Task<ConvertRateResultDto> ConvertOrValidateAsync(
+            string baseCur,
+            string targetCur,
+            decimal amount,
+            DateTime? date = null,
+            CancellationToken ct = default);
+
+        Task<RateHistorySeriesDto> GetHistorySeriesAsync(
+            string baseCur,
+            string targetCur,
+            DateTime start,
+            DateTime end,
+            bool autoSyncIfEmpty = false,
+            CancellationToken ct = default);
+
+        Task<BaseCurrencyOverviewDto> GetBaseOverviewAsync(
+            string baseCur,
+            string? quotes = null,
+            CancellationToken ct = default);
     }
 }

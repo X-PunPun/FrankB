@@ -242,6 +242,42 @@
   },
   {
     "ContainingType": "AspFrankB.Controllers.RatesController",
+    "Method": "GetHistory",
+    "RelativePath": "api/rates/history",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "baseCur",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "targetCur",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "start",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "end",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "autoSyncIfEmpty",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AspFrankB.Controllers.RatesController",
     "Method": "GetMinMax",
     "RelativePath": "api/rates/minmax",
     "HttpMethod": "GET",
@@ -266,6 +302,27 @@
       {
         "Name": "end",
         "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AspFrankB.Controllers.RatesController",
+    "Method": "GetOverview",
+    "RelativePath": "api/rates/overview",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "baseCur",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "quotes",
+        "Type": "System.String",
         "IsRequired": false
       }
     ],

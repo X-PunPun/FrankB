@@ -686,6 +686,132 @@ namespace AspFrankB.Services
             }
         }
 
+        public async Task<RateHistorySeriesDto> GetHistorySeriesAsync(string baseCur,string targetCur, DateTime start, DateTime end, bool autoSyncIfEmpty = false, CancellationToken ct = default)
+        {
+            var baseSym = NormalizeCode(baseCur);
+            var targetSym = NormalizeCode(targetCur);
+            var startDate = start.Date;
+            var endDate = end.Date;
+
+            var rows = await _db.ExchangeRates
+                .AsNoTracking()
+                .Where(x => x.BaseCurrency == baseSym
+                         && x.TargetCurrency == targetSym
+                         && x.Date >= startDate
+                         && x.Date <= endDate)
+                .OrderBy(x => x.Date)
+                .ThenBy(x => x.Id)
+                .Select(x => new RateHistoryPointDto
+                {
+                    Date = x.Date,
+                    Rate = x.Rate,
+                    ProviderKey = x.ProviderKey
+                })
+                .ToListAsync(ct);
+
+            if (rows.Count == 0 && autoSyncIfEmpty && endDate >= startDate)
+            {
+                await SyncTimeSeriesAsync(baseSym, startDate, endDate, quotes: targetSym, ct: ct);
+
+                rows = await _db.ExchangeRates
+                    .AsNoTracking()
+                    .Where(x => x.BaseCurrency == baseSym
+                             && x.TargetCurrency == targetSym
+                             && x.Date >= startDate
+                             && x.Date <= endDate)
+                    .OrderBy(x => x.Date)
+                    .ThenBy(x => x.Id)
+                    .Select(x => new RateHistoryPointDto
+                    {
+                        Date = x.Date,
+                        Rate = x.Rate,
+                        ProviderKey = x.ProviderKey
+                    })
+                    .ToListAsync(ct);
+            }
+
+            decimal? changePct = null;
+            if (rows.Count >= 2 && rows[0].Rate != 0)
+            {
+                changePct = Math.Round(((rows[^1].Rate - rows[0].Rate) / rows[0].Rate) * 100m, 4);
+            }
+
+            return new RateHistorySeriesDto
+            {
+                BaseCurrency = baseSym,
+                TargetCurrency = targetSym,
+                StartDate = startDate,
+                EndDate = endDate,
+                Count = rows.Count,
+                Min = rows.Count == 0 ? null : rows.Min(r => r.Rate),
+                Max = rows.Count == 0 ? null : rows.Max(r => r.Rate),
+                Average = rows.Count == 0 ? null : Math.Round(rows.Average(r => r.Rate), 6),
+                ChangePercentage = changePct,
+                Points = rows
+            };
+        }
+
+        public async Task<BaseCurrencyOverviewDto> GetBaseOverviewAsync(string baseCur, string? quotes = null, CancellationToken ct = default)
+        {
+            var baseSym = NormalizeCode(baseCur);
+            var wantedQuotes = string.IsNullOrWhiteSpace(quotes)
+                ? null
+                : quotes.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                    .Select(NormalizeCode)
+                    .Where(q => q != baseSym)
+                    .Distinct()
+                    .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            var query = _db.ExchangeRates
+                .AsNoTracking()
+                .Where(x => x.BaseCurrency == baseSym && x.TargetCurrency != baseSym);
+
+            if (wantedQuotes is { Count: > 0 })
+                query = query.Where(x => wantedQuotes.Contains(x.TargetCurrency));
+
+            var rows = await query
+                .OrderByDescending(x => x.Date)
+                .ThenByDescending(x => x.Id)
+                .Select(x => new { x.TargetCurrency, x.Rate, x.Date })
+                .ToListAsync(ct);
+
+            var variations = rows
+                .GroupBy(x => x.TargetCurrency)
+                .Select(g =>
+                {
+                    var ordered = g.ToList();
+                    var latest = ordered[0];
+                    var previous = ordered.FirstOrDefault(r => r.Date < latest.Date);
+
+                    decimal? absChange = previous is not null ? Math.Round(latest.Rate - previous.Rate, 6) : null;
+                    decimal? pctChange = (previous is not null && previous.Rate != 0)
+                        ? Math.Round(((latest.Rate - previous.Rate) / previous.Rate) * 100m, 4)
+                        : null;
+
+                    return new CurrencyVariationItemDto
+                    {
+                        TargetCurrency = g.Key,
+                        LatestRate = latest.Rate,
+                        LatestDate = latest.Date,
+                        PreviousRate = previous?.Rate,
+                        PreviousDate = previous?.Date,
+                        AbsoluteChange = absChange,
+                        PercentageChange = pctChange
+                    };
+                })
+                .OrderBy(v => v.TargetCurrency)
+                .ToList();
+
+            var refDate = variations.Count > 0 ? variations.Max(v => v.LatestDate) : DateTime.UtcNow.Date;
+
+            return new BaseCurrencyOverviewDto
+            {
+                BaseCurrency = baseSym,
+                ReferenceDate = refDate,
+                Variations = variations
+            };
+        }
+
         private static string NormalizeCode(string code) => code.Trim().ToUpperInvariant();
         private static string? NormalizeOptionalCode(string? code) =>
             string.IsNullOrWhiteSpace(code) ? null : code.Trim().ToUpperInvariant();

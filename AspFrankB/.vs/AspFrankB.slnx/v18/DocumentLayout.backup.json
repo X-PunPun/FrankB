@@ -3,28 +3,32 @@
   "WorkspaceRootPath": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|c:\\users\\pascual\\desktop\\aspfrank\\aspfrankb\\aspfrankb\\controllers\\ratescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|solutionrelative:aspfrankb\\controllers\\ratescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|c:\\users\\pascual\\desktop\\aspfrank\\aspfrankb\\aspfrankb\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|solutionrelative:aspfrankb\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|c:\\users\\pascual\\desktop\\aspfrank\\aspfrankb\\aspfrankb\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|solutionrelative:aspfrankb\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|c:\\users\\pascual\\desktop\\aspfrank\\aspfrankb\\aspfrankb\\controllers\\ratescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|solutionrelative:aspfrankb\\controllers\\ratescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|c:\\users\\pascual\\desktop\\aspfrank\\aspfrankb\\aspfrankb\\services\\irateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|solutionrelative:aspfrankb\\services\\irateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|c:\\users\\pascual\\desktop\\aspfrank\\aspfrankb\\aspfrankb\\dtos\\rateanalyticsdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|solutionrelative:aspfrankb\\dtos\\rateanalyticsdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|c:\\users\\pascual\\desktop\\aspfrank\\aspfrankb\\aspfrankb\\services\\rateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|solutionrelative:aspfrankb\\services\\rateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|c:\\users\\pascual\\desktop\\aspfrank\\aspfrankb\\aspfrankb\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|solutionrelative:aspfrankb\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|c:\\users\\pascual\\desktop\\aspfrank\\aspfrankb\\aspfrankb\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|solutionrelative:aspfrankb\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|c:\\users\\pascual\\desktop\\aspfrank\\aspfrankb\\aspfrankb\\services\\irateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|solutionrelative:aspfrankb\\services\\irateservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|c:\\users\\pascual\\desktop\\aspfrank\\aspfrankb\\aspfrankb\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|solutionrelative:aspfrankb\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{DA6ACED4-0B17-CEB9-863D-EBE33140A22F}|AspFrankB\\AspFrankB.csproj|c:\\users\\pascual\\desktop\\aspfrank\\aspfrankb\\aspfrankb\\mappings\\ratemappingprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -70,7 +74,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 17,
+          "SelectedChildIndex": 22,
           "Children": [
             {
               "$type": "Bookmark",
@@ -102,7 +106,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "Currency.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Entity\\Currency.cs",
               "RelativeDocumentMoniker": "AspFrankB\\Entity\\Currency.cs",
@@ -111,12 +115,11 @@
               "ViewState": "AgIAAAUAAAAAAAAAAAAYwA4AAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T14:47:16.593Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "Provider.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Entity\\Provider.cs",
               "RelativeDocumentMoniker": "AspFrankB\\Entity\\Provider.cs",
@@ -125,12 +128,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T14:49:22.364Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "ExchangeRate.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Entity\\ExchangeRate.cs",
               "RelativeDocumentMoniker": "AspFrankB\\Entity\\ExchangeRate.cs",
@@ -139,12 +141,11 @@
               "ViewState": "AgIAAAkAAAAAAAAAAAAAwA8AAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T14:50:02.818Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "AppDbContext.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Data\\AppDbContext.cs",
               "RelativeDocumentMoniker": "AspFrankB\\Data\\AppDbContext.cs",
@@ -153,12 +154,11 @@
               "ViewState": "AgIAACIAAAAAAAAAAAAgwCoAAABNAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T15:02:22.81Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "FrankfurterClient.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Data\\FrankfurterClient.cs",
               "RelativeDocumentMoniker": "AspFrankB\\Data\\FrankfurterClient.cs",
@@ -167,12 +167,11 @@
               "ViewState": "AgIAAHYAAAAAAAAAAAAuwHwAAAA4AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T15:05:17.483Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "CreateExchangeRateDto.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\DTOs\\CreateExchangeRateDto.cs",
               "RelativeDocumentMoniker": "AspFrankB\\DTOs\\CreateExchangeRateDto.cs",
@@ -181,12 +180,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T15:25:05.95Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "ExchangeRateDto.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\DTOs\\ExchangeRateDto.cs",
               "RelativeDocumentMoniker": "AspFrankB\\DTOs\\ExchangeRateDto.cs",
@@ -195,12 +193,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T15:25:22.758Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "RateAverageDto.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\DTOs\\RateAverageDto.cs",
               "RelativeDocumentMoniker": "AspFrankB\\DTOs\\RateAverageDto.cs",
@@ -209,12 +206,25 @@
               "ViewState": "AgIAAB4AAAAAAAAAAAAowCEAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T15:25:40.265Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RateAnalyticsDtos.cs",
+              "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\DTOs\\RateAnalyticsDtos.cs",
+              "RelativeDocumentMoniker": "AspFrankB\\DTOs\\RateAnalyticsDtos.cs",
+              "ToolTip": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\DTOs\\RateAnalyticsDtos.cs",
+              "RelativeToolTip": "AspFrankB\\DTOs\\RateAnalyticsDtos.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAAmwBgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-26T18:36:52.277Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "RateMappingProfile.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Mappings\\RateMappingProfile.cs",
               "RelativeDocumentMoniker": "AspFrankB\\Mappings\\RateMappingProfile.cs",
@@ -223,18 +233,17 @@
               "ViewState": "AgIAABQAAAAAAAAAAAAgwB4AAABKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T15:47:02.665Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 2,
               "Title": "IRateService.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Services\\IRateService.cs",
               "RelativeDocumentMoniker": "AspFrankB\\Services\\IRateService.cs",
               "ToolTip": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Services\\IRateService.cs",
               "RelativeToolTip": "AspFrankB\\Services\\IRateService.cs",
-              "ViewState": "AgIAABEAAAAAAAAAAAAmwBcAAABWAAAAAAAAAA==",
+              "ViewState": "AgIAACEAAAAAAAAAAAAqwC4AAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T16:02:31.167Z",
               "EditorCaption": "",
@@ -242,13 +251,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "RatesController.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Controllers\\RatesController.cs",
               "RelativeDocumentMoniker": "AspFrankB\\Controllers\\RatesController.cs",
               "ToolTip": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Controllers\\RatesController.cs",
               "RelativeToolTip": "AspFrankB\\Controllers\\RatesController.cs",
-              "ViewState": "AgIAAIwAAAAAAAAAAAAAAJYAAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAowLMAAAA1AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T16:08:32.986Z",
               "EditorCaption": "",
@@ -256,7 +265,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "AuthController.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Controllers\\AuthController.cs",
               "RelativeDocumentMoniker": "AspFrankB\\Controllers\\AuthController.cs",
@@ -265,18 +274,17 @@
               "ViewState": "AgIAAB0AAAAAAAAAAAAqwCQAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T16:06:48.066Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "RateService.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Services\\RateService.cs",
               "RelativeDocumentMoniker": "AspFrankB\\Services\\RateService.cs",
               "ToolTip": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Services\\RateService.cs",
               "RelativeToolTip": "AspFrankB\\Services\\RateService.cs",
-              "ViewState": "AgIAAJECAAAAAAAAAAAcwJcCAAAmAAAAAAAAAA==",
+              "ViewState": "AgIAACoAAAAAAAAAAAAiwLACAACjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T15:54:53.133Z",
               "EditorCaption": "",
@@ -284,7 +292,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 5,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\appsettings.json",
               "RelativeDocumentMoniker": "AspFrankB\\appsettings.json",
@@ -298,13 +306,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Program.cs",
               "RelativeDocumentMoniker": "AspFrankB\\Program.cs",
               "ToolTip": "C:\\Users\\Pascual\\Desktop\\AspFrank\\AspFrankB\\AspFrankB\\Program.cs",
               "RelativeToolTip": "AspFrankB\\Program.cs",
-              "ViewState": "AgIAAFQAAAAAAAAAAAAcwF0AAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAF4AAAAAAAAAAAAcwGcAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-24T16:26:39.99Z",
               "EditorCaption": "",
