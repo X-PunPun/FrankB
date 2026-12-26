@@ -1,0 +1,6 @@
+@AspFrankB_HostAddress = http://localhost:5261
+
+GET {{AspFrankB_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
