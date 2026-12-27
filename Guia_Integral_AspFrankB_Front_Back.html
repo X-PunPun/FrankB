@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guía integral · AspFrankB (Backend .NET + Frontend Angular)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f5f6f4;--surface:#fff;--ink:#16252b;--mute:#5d6b70;--line:#d9dfdd;
+  --teal:#0f5c5c;--tealsoft:#e1efec;--amber:#b8741a;--ambersoft:#fbeed9;
+  --red:#b3261e;--redsoft:#fbe6e4;--code:#eef1ef;
+  --get:#1d6fa5;--post:#2e7d4f;--put:#b8741a;--del:#b3261e;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1719;--surface:#172226;--ink:#e3ebe9;--mute:#9aaaa9;--line:#2b3b3f;
+    --teal:#58b9b0;--tealsoft:#1b3434;--amber:#e0a04a;--ambersoft:#3a2d17;
+    --red:#f08a82;--redsoft:#3b1f1d;--code:#1c2a2e;
+    --get:#6bb4e6;--post:#6fcb92;--put:#e0a04a;--del:#f08a82;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1719;--surface:#172226;--ink:#e3ebe9;--mute:#9aaaa9;--line:#2b3b3f;
+  --teal:#58b9b0;--tealsoft:#1b3434;--amber:#e0a04a;--ambersoft:#3a2d17;
+  --red:#f08a82;--redsoft:#3b1f1d;--code:#1c2a2e;
+  --get:#6bb4e6;--post:#6fcb92;--put:#e0a04a;--del:#f08a82;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+code{background:var(--code);padding:1px 5px;border-radius:3px;font-size:.86em}
+nav.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;overflow-x:auto;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+nav.top a{white-space:nowrap;color:var(--mute);text-decoration:none;padding:6px 11px;border-radius:6px;font-size:14px}
+nav.top a:hover,nav.top a:focus-visible{background:var(--tealsoft);color:var(--teal);outline:none}
+.theme-btn{margin-left:auto;border:1px solid var(--line);background:var(--code);color:var(--ink);border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
+header.hero{max-width:1040px;margin:0 auto;padding:42px 20px 14px}
+header.hero h1{font-size:clamp(28px,4.5vw,42px);line-height:1.12;margin:0 0 10px;color:var(--teal);font-weight:700;letter-spacing:-.01em}
+header.hero p{max-width:74ch;color:var(--mute);margin:0}
+main{max-width:1040px;margin:0 auto;padding:8px 20px 64px}
+section{margin-top:44px}
+h2{font-size:24px;margin:0 0 6px;font-weight:600}
+h3{font-size:17px;margin:20px 0 6px;font-weight:600}
+.lead{color:var(--mute);max-width:76ch;margin:0 0 16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.facts div{background:var(--surface);padding:12px 14px}
+.facts b{display:block;font-size:12.5px;color:var(--mute);font-weight:400}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:15px 17px}
+.card h3{margin-top:0}
+.card ul{margin:6px 0 0;padding-left:18px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--tealsoft);color:var(--teal);font-weight:600}
+tr:last-child td{border-bottom:0}
+.m{display:inline-block;min-width:62px;text-align:center;font:12px "IBM Plex Mono",monospace;padding:2px 6px;border-radius:4px;border:1px solid currentColor}
+.GET{color:var(--get)}.POST{color:var(--post)}.PUT{color:var(--put)}.DELETE{color:var(--del)}
+.tag{font-size:12px;padding:1px 8px;border-radius:10px;background:var(--tealsoft);color:var(--teal)}
+.tag.pub{background:var(--ambersoft);color:var(--amber)}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:12.8px;line-height:1.5;margin:0}
+pre i{color:var(--mute);font-style:normal}
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:680px;height:auto}
+svg text{font-family:"IBM Plex Sans",system-ui,sans-serif;fill:var(--ink);font-size:13px}
+svg .s{fill:var(--mute);font-size:11px}
+svg .b{fill:var(--surface);stroke:var(--teal);stroke-width:1.4}
+svg .t{fill:var(--teal);stroke:var(--teal)}
+svg text.w{fill:#fff}
+svg .x{fill:var(--tealsoft);stroke:var(--teal);stroke-width:1.2}
+svg .e{fill:var(--code);stroke:var(--mute);stroke-width:1.2}
+svg .ln{stroke:var(--mute);stroke-width:1.4;fill:none;marker-end:url(#ar)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:6px;padding:10px 14px 10px 46px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:10px;font:600 14px "IBM Plex Mono",monospace;color:var(--teal)}
+.note{border-left:4px solid var(--amber);background:var(--ambersoft);padding:10px 14px;border-radius:0 6px 6px 0;margin:14px 0}
+.qa details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:10px}
+.qa summary{cursor:pointer;font-weight:600;color:var(--teal)}
+.qa p{margin:8px 0 0;color:var(--ink)}
+footer{max-width:1040px;margin:0 auto;padding:0 20px 44px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Secciones">
+  <a href="#resumen">Resumen</a>
+  <a href="#paralelo">Arquitectura paralela</a>
+  <a href="#trazabilidad">Trazabilidad</a>
+  <a href="#jwt">JWT y HTTP</a>
+  <a href="#postman">Postman</a>
+  <a href="#flujos">Flujos</a>
+  <a href="#defensa">Defensa técnica</a>
+  <button type="button" class="theme-btn" id="themeToggle" onclick="toggleTheme()">Tema</button>
+</nav>
+
+<header class="hero">
+  <h1>Guía integral de análisis · AspFrankB</h1>
+  <p>Documentación técnica unificada para <strong>Backend (.NET / RateService / FrankfurterClient)</strong> y <strong>Frontend (Angular Dashboard)</strong>: mapas de trazabilidad, consumo paralelo vía HTTP + JWT, colección Postman extendida y argumentario de defensa.</p>
+</header>
+
+<main>
+  <section id="resumen">
+    <h2>1. Resumen ejecutivo</h2>
+    <p class="lead">El sistema opera como un proxy analítico de divisas: el backend centraliza la autenticación JWT, la persistencia en SQL Server y la ingesta desde Frankfurter v2; el frontend consume esos mismos contratos de forma reactiva y paralela con Postman.</p>
+    <div class="facts">
+      <div><b>Backend</b>ASP.NET Core + EF Core + AutoMapper + JWT Bearer</div>
+      <div><b>Frontend</b>Angular Dashboard (Conversor, 6M/1A/3A/MAX, Overview)</div>
+      <div><b>Fuente externa</b>Frankfurter v2 (<span class="mono">api.frankfurter.dev/v2</span>)</div>
+      <div><b>Persistencia</b>SQL Server (<span class="mono">Currencies</span>, <span class="mono">ExchangeRates</span>, <span class="mono">Providers</span>)</div>
+      <div><b>Seguridad</b>Bearer JWT + Interceptor HTTP en cliente</div>
+      <div><b>Validación paralela</b>Colección Postman v2.1 con Pre-request JWT</div>
+    </div>
+  </section>
+
+  <section id="paralelo">
+    <h2>2. Diagrama de interacción en paralelo (Front · Back · Postman)</h2>
+    <p class="lead">Tanto el Frontend Angular como Postman apuntan al mismo contrato REST del Backend, que a su vez actúa como extensión/fachada sobre Frankfurter v2 y SQL Server.</p>
+    <div class="diagram">
+      <svg viewBox="0 0 860 340" role="img" aria-label="Diagrama de interacción paralela entre Frontend Angular, Postman, Backend .NET, SQL Server y Frankfurter v2">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M0 0L10 5L0 10z" fill="#7a8a8c"/>
+          </marker>
+        </defs>
+        <rect class="e" x="20" y="24" width="220" height="68" rx="6"/>
+        <text x="130" y="50" text-anchor="middle" style="font-weight:600">Frontend Angular</text>
+        <text class="s" x="130" y="70" text-anchor="middle">HttpClient + JWT Interceptor</text>
+
+        <rect class="e" x="20" y="136" width="220" height="68" rx="6"/>
+        <text x="130" y="162" text-anchor="middle" style="font-weight:600">Postman Collection</text>
+        <text class="s" x="130" y="182" text-anchor="middle">Pre-request Auth + {{jwt_token}}</text>
+
+        <rect class="e" x="20" y="248" width="220" height="68" rx="6"/>
+        <text x="130" y="274" text-anchor="middle" style="font-weight:600">Operador / QA</text>
+        <text class="s" x="130" y="294" text-anchor="middle">Misma paridad funcional</text>
+
+        <rect class="t" x="330" y="80" width="230" height="170" rx="8"/>
+        <text class="w" x="445" y="112" text-anchor="middle" style="font-weight:600">Backend AspFrankB (.NET)</text>
+        <text class="w" x="445" y="138" text-anchor="middle" style="font-size:12px">AuthController (JWT)</text>
+        <text class="w" x="445" y="162" text-anchor="middle" style="font-size:12px">RatesController</text>
+        <text class="w" x="445" y="186" text-anchor="middle" style="font-size:12px">RateService (Reglas + Idempotencia)</text>
+        <text class="w" x="445" y="210" text-anchor="middle" style="font-size:12px">FrankfurterClient (HttpClient)</text>
+
+        <rect class="b" x="645" y="55" width="195" height="90" rx="6"/>
+        <text x="742" y="88" text-anchor="middle" style="font-weight:600">SQL Server</text>
+        <text class="s" x="742" y="110" text-anchor="middle">Caché histórica + FK por símbolo</text>
+
+        <rect class="x" x="645" y="195" width="195" height="90" rx="6"/>
+        <text x="742" y="228" text-anchor="middle" style="font-weight:600">Frankfurter v2</text>
+        <text class="s" x="742" y="250" text-anchor="middle">GET /v2/rates (fuente externa)</text>
+
+        <path class="ln" d="M240 58L330 125"/>
+        <path class="ln" d="M240 170L330 170"/>
+        <path class="ln" d="M240 282L330 215"/>
+        <path class="ln" d="M560 135L645 100"/>
+        <path class="ln" d="M560 195L645 240"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="trazabilidad">
+    <h2>3. Matriz de trazabilidad (UI · Postman · Backend · Datos)</h2>
+    <p class="lead">Cada capacidad del dashboard tiene su contraparte verificable en Postman y su implementación en <code>RateService</code>.</p>
+    <div class="wrap">
+      <table>
+        <tr>
+          <th>Capacidad / Funcionalidad</th>
+          <th>Frontend Angular</th>
+          <th>Postman (Paralelo)</th>
+          <th>Endpoint / Método Backend</th>
+          <th>Persistencia / Origen</th>
+        </tr>
+        <tr>
+          <td>Autenticación dinámica</td>
+          <td>AuthService + Interceptor</td>
+          <td><code>Pre-request Script</code> + Login</td>
+          <td><span class="m POST">POST</span> <code>/api/auth/login</code></td>
+          <td>JWT HS256 en memoria/variable</td>
+        </tr>
+        <tr>
+          <td>Conversor de moneda</td>
+          <td><code>fx-box</code> + selector base/destino</td>
+          <td><code>Convert (Conversor principal)</code></td>
+          <td><span class="m GET">GET</span> <code>/api/rates/convert</code></td>
+          <td>SQL Server (última tasa &lt;= fecha)</td>
+        </tr>
+        <tr>
+          <td>Diferentes monedas</td>
+          <td>Panel lateral <code>currencies-list</code></td>
+          <td><code>Overview (Diferentes monedas)</code></td>
+          <td><span class="m GET">GET</span> <code>/api/rates/overview</code></td>
+          <td>Agregación <code>GetBaseOverviewAsync</code></td>
+        </tr>
+        <tr>
+          <td>Histórico 6M / 1A / 3A / MAX</td>
+          <td>Gráfico Chart.js + precarga</td>
+          <td><code>History - 6M / 1A / 3A / MAX</code></td>
+          <td><span class="m GET">GET</span> <code>/api/rates/history</code></td>
+          <td>SQL Server (<code>autoSync=false</code>)</td>
+        </tr>
+        <tr>
+          <td>Sincronizar divisas</td>
+          <td>Botón <code>Sincronizar divisas</code></td>
+          <td><code>Sync History</code></td>
+          <td><span class="m POST">POST</span> <code>/api/rates/sync-history</code></td>
+          <td>Frankfurter v2 → <code>ExchangeRates</code></td>
+        </tr>
+        <tr>
+          <td>Gestión manual / masiva</td>
+          <td>Operaciones administrativas</td>
+          <td>Carpeta <code>3. Rates CRUD &amp; Bulk</code></td>
+          <td><span class="m GET">GET</span> <span class="m POST">POST</span> <span class="m PUT">PUT</span> <span class="m DELETE">DELETE</span> <code>/api/rates</code></td>
+          <td>SQL Server + validación FK</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="jwt">
+    <h2>4. Dinámica JWT y consumo HTTP en paralelo</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Frontend (Angular HTTP Interceptor)</h3>
+        <ul>
+          <li>Adjunta <code>Authorization: Bearer &lt;token&gt;</code> en peticiones al backend.</li>
+          <li>Excluye <code>/api/auth/login</code> para evitar bucles.</li>
+          <li>Ante <code>401 Unauthorized</code>, limpia sesión o solicita renovación controlada.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Postman (Extensión dinámica)</h3>
+        <ul>
+          <li>El <code>Pre-request Script</code> a nivel de colección verifica <code>jwt_token</code> y <code>jwt_exp_ms</code>.</li>
+          <li>Si falta o está por expirar, ejecuta <code>POST /api/auth/login</code> automáticamente.</li>
+          <li>Permite correr carpetas completas sin copiar tokens a mano.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="postman">
+    <h2>5. Colección Postman paralela (JSON)</h2>
+    <p class="lead">Archivo generado: <code>AspFrankB_API_Frankfurter_v3_Paralela.postman_collection.json</code>. Incluye carpetas de Auth, Paridad Frontend (Convert, Overview, 6M/1A/3A/MAX, Sync), Analítica, CRUD JWT y Referencia directa a Frankfurter v2.</p>
+    <pre><i>// Variables clave para alinear Front y Back en Postman:</i>
+baseUrl: "https://localhost:7142"
+baseCurrency: "CLP", targetCurrency: "MXN"
+quotes: "AUD,BRL,CAD,CHF,EUR,GBP,JPY,MXN,USD"
+range6mStart / range1yStart / range3yStart / rangeMaxStart</pre>
+  </section>
+
+  <section id="flujos">
+    <h2>6. Flujos críticos y puntos de control</h2>
+    <ol class="steps">
+      <li><strong>Inicio de sesión:</strong> se obtiene el JWT; el interceptor (Angular) o el pre-request (Postman) lo inyecta en cada llamada.</li>
+      <li><strong>Carga de dashboard:</strong> se consultan conversión, overview y series 6M/1A/3A/MAX desde SQL Server sin golpear Frankfurter en cada clic.</li>
+      <li><strong>Sincronización explícita:</strong> <code>SyncTimeSeriesAsync</code> consulta <code>FrankfurterClient</code>, asegura <code>Currencies</code>/<code>Providers</code> y deduplica antes de insertar.</li>
+      <li><strong>Auditoría y CRUD:</strong> operaciones con <code>CreateOrGetAsync</code>, <code>UpdateOrConflictAsync</code> y borrados por moneda base.</li>
+    </ol>
+    <div class="note"><strong>Regla operativa:</strong> mantener <code>autoSyncIfEmpty=false</code> en lecturas automáticas evita latencias impredecibles; dejar la descarga externa al botón de sincronización o a jobs programados.</div>
+  </section>
+
+  <section id="defensa">
+    <h2>7. Defensa técnica del proyecto</h2>
+    <div class="qa">
+      <details open>
+        <summary>¿Por qué no consultar Frankfurter directamente desde Angular?</summary>
+        <p>Porque el backend actúa como capa de control: aplica JWT, normaliza símbolos/fechas, evita duplicados con claves lógicas y desacopla la UI de caídas o cambios de formato externos.</p>
+      </details>
+      <details>
+        <summary>¿Cómo garantizas que no haya datos duplicados al re-sincronizar?</summary>
+        <p>En <code>SyncTimeSeriesAsync</code> se construye un conjunto de claves (<code>Base|Target|Date|Provider</code>) contra lo ya existente y se filtran tasas inválidas o iguales antes de <code>SaveChangesAsync</code>.</p>
+      </details>
+      <details>
+        <summary>¿Cómo demuestras paridad entre el frontend y el backend?</summary>
+        <p>Con la colección Postman paralela: cada widget del dashboard (Conversor, Diferentes monedas, 6M/1A/3A/MAX, Sincronizar) tiene su request reproducible bajo el mismo JWT.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>Guía técnica generada para análisis y defensa de AspFrankB (Backend + Frontend + Postman).</footer>
+<script>
+function toggleTheme(){
+  const root = document.documentElement;
+  const current = root.getAttribute('data-theme');
+  root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+}
+</script>
+</body>
+</html>
