@@ -1,8 +1,9 @@
+export type RangePreset = '6M' | '1A' | '3A' | 'MAX';
+
 export interface CurrencyOption {
   code: string;
   name: string;
-  countryCode: string;
-  flag: string;
+  flagSvg: string; // SVG inline o data URI
 }
 
 export interface RateConversionDto {

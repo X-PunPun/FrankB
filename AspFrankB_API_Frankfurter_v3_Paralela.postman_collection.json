@@ -1,0 +1,814 @@
+{
+  "info": {
+    "_postman_id": "4f54d88a-0483-443b-80cb-d549414a0673",
+    "name": "AspFrankB API + Angular Dashboard - Frankfurter v3",
+    "description": "Colección paralela para validar AspFrankB (.NET Backend) y los flujos que consume el Frontend Angular (conversor, histórico 6M/1A/3A/MAX, overview de divisas, sincronización y CRUD con JWT).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50281124"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwt_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Si el endpoint es login, no forzamos token previo",
+          "const url = pm.request.url.toString();",
+          "if (url.includes('/api/auth/login')) return;",
+          "",
+          "const token = pm.collectionVariables.get('jwt_token');",
+          "const exp = Number(pm.collectionVariables.get('jwt_exp_ms') || 0);",
+          "const now = Date.now();",
+          "",
+          "if (!token || (exp && now >= exp - 15000)) {",
+          "  const baseUrl = pm.collectionVariables.get('baseUrl');",
+          "  const username = pm.collectionVariables.get('authUsername') || 'admin';",
+          "  const password = pm.collectionVariables.get('authPassword') || 'admin123';",
+          "  pm.sendRequest({",
+          "    url: `${baseUrl}/api/auth/login`,",
+          "    method: 'POST',",
+          "    header: { 'Content-Type': 'application/json' },",
+          "    body: { mode: 'raw', raw: JSON.stringify({ username, password }) }",
+          "  }, (err, res) => {",
+          "    if (!err && res && res.code === 200) {",
+          "      const data = res.json();",
+          "      if (data && data.token) {",
+          "        pm.collectionVariables.set('jwt_token', data.token);",
+          "        pm.collectionVariables.set('jwt_exp_ms', String(Date.now() + 9 * 60 * 1000));",
+          "      }",
+          "    }",
+          "  });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Auth (JWT)",
+      "item": [
+        {
+          "name": "Login (guarda jwt_token + exp)",
+          "auth": {
+            "type": "noauth"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login 200', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "if (data.token) {",
+                  "  pm.collectionVariables.set('jwt_token', data.token);",
+                  "  pm.collectionVariables.set('jwt_exp_ms', String(Date.now() + 9 * 60 * 1000));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{authUsername}}\",\n  \"password\": \"{{authPassword}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1. Frontend Parity (Dashboard Angular)",
+      "description": "Peticiones equivalentes a lo que dispara el Dashboard Angular: conversión, overview lateral, precarga de rangos históricos (6M, 1A, 3A, MAX) y sincronización.",
+      "item": [
+        {
+          "name": "Convert (Conversor principal)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/convert?baseCur={{baseCurrency}}&targetCur={{targetCurrency}}&amount={{amount}}&date={{endDate}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "convert"
+              ],
+              "query": [
+                {
+                  "key": "baseCur",
+                  "value": "{{baseCurrency}}"
+                },
+                {
+                  "key": "targetCur",
+                  "value": "{{targetCurrency}}"
+                },
+                {
+                  "key": "amount",
+                  "value": "{{amount}}"
+                },
+                {
+                  "key": "date",
+                  "value": "{{endDate}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Overview (Diferentes monedas)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/overview?baseCur={{baseCurrency}}&quotes={{quotes}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "overview"
+              ],
+              "query": [
+                {
+                  "key": "baseCur",
+                  "value": "{{baseCurrency}}"
+                },
+                {
+                  "key": "quotes",
+                  "value": "{{quotes}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "History - 6M (autoSync=false)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/history?baseCur={{baseCurrency}}&targetCur={{targetCurrency}}&start={{range6mStart}}&end={{endDate}}&autoSyncIfEmpty=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "baseCur",
+                  "value": "{{baseCurrency}}"
+                },
+                {
+                  "key": "targetCur",
+                  "value": "{{targetCurrency}}"
+                },
+                {
+                  "key": "start",
+                  "value": "{{range6mStart}}"
+                },
+                {
+                  "key": "end",
+                  "value": "{{endDate}}"
+                },
+                {
+                  "key": "autoSyncIfEmpty",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "History - 1A (autoSync=false)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/history?baseCur={{baseCurrency}}&targetCur={{targetCurrency}}&start={{range1yStart}}&end={{endDate}}&autoSyncIfEmpty=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "baseCur",
+                  "value": "{{baseCurrency}}"
+                },
+                {
+                  "key": "targetCur",
+                  "value": "{{targetCurrency}}"
+                },
+                {
+                  "key": "start",
+                  "value": "{{range1yStart}}"
+                },
+                {
+                  "key": "end",
+                  "value": "{{endDate}}"
+                },
+                {
+                  "key": "autoSyncIfEmpty",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "History - 3A (autoSync=false)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/history?baseCur={{baseCurrency}}&targetCur={{targetCurrency}}&start={{range3yStart}}&end={{endDate}}&autoSyncIfEmpty=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "baseCur",
+                  "value": "{{baseCurrency}}"
+                },
+                {
+                  "key": "targetCur",
+                  "value": "{{targetCurrency}}"
+                },
+                {
+                  "key": "start",
+                  "value": "{{range3yStart}}"
+                },
+                {
+                  "key": "end",
+                  "value": "{{endDate}}"
+                },
+                {
+                  "key": "autoSyncIfEmpty",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "History - MAX (autoSync=false)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/history?baseCur={{baseCurrency}}&targetCur={{targetCurrency}}&start={{rangeMaxStart}}&end={{endDate}}&autoSyncIfEmpty=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "history"
+              ],
+              "query": [
+                {
+                  "key": "baseCur",
+                  "value": "{{baseCurrency}}"
+                },
+                {
+                  "key": "targetCur",
+                  "value": "{{targetCurrency}}"
+                },
+                {
+                  "key": "start",
+                  "value": "{{rangeMaxStart}}"
+                },
+                {
+                  "key": "end",
+                  "value": "{{endDate}}"
+                },
+                {
+                  "key": "autoSyncIfEmpty",
+                  "value": "false"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sync History (Botón Sincronizar divisas)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/sync-history?baseCurrency={{baseCurrency}}&start={{startDate}}&end={{endDate}}&quotes={{quotes}}&providers={{providerKey}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "sync-history"
+              ],
+              "query": [
+                {
+                  "key": "baseCurrency",
+                  "value": "{{baseCurrency}}"
+                },
+                {
+                  "key": "start",
+                  "value": "{{startDate}}"
+                },
+                {
+                  "key": "end",
+                  "value": "{{endDate}}"
+                },
+                {
+                  "key": "quotes",
+                  "value": "{{quotes}}"
+                },
+                {
+                  "key": "providers",
+                  "value": "{{providerKey}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Analytics (Promedio / MinMax / Compare)",
+      "item": [
+        {
+          "name": "Average",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/average?baseCur={{baseCurrency}}&targetCur={{targetCurrency}}&start={{startDate}}&end={{endDate}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "average"
+              ],
+              "query": [
+                {
+                  "key": "baseCur",
+                  "value": "{{baseCurrency}}"
+                },
+                {
+                  "key": "targetCur",
+                  "value": "{{targetCurrency}}"
+                },
+                {
+                  "key": "start",
+                  "value": "{{startDate}}"
+                },
+                {
+                  "key": "end",
+                  "value": "{{endDate}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "MinMax",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/minmax?baseCur={{baseCurrency}}&targetCur={{targetCurrency}}&start={{startDate}}&end={{endDate}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "minmax"
+              ],
+              "query": [
+                {
+                  "key": "baseCur",
+                  "value": "{{baseCurrency}}"
+                },
+                {
+                  "key": "targetCur",
+                  "value": "{{targetCurrency}}"
+                },
+                {
+                  "key": "start",
+                  "value": "{{startDate}}"
+                },
+                {
+                  "key": "end",
+                  "value": "{{endDate}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Compare",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/compare?baseCur={{baseCurrency}}&targetCur={{targetCurrency}}&previousDate={{previousDate}}&currentDate={{currentDate}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "compare"
+              ],
+              "query": [
+                {
+                  "key": "baseCur",
+                  "value": "{{baseCurrency}}"
+                },
+                {
+                  "key": "targetCur",
+                  "value": "{{targetCurrency}}"
+                },
+                {
+                  "key": "previousDate",
+                  "value": "{{previousDate}}"
+                },
+                {
+                  "key": "currentDate",
+                  "value": "{{currentDate}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Rates CRUD & Bulk (JWT)",
+      "item": [
+        {
+          "name": "Get All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/{{rateId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "{{rateId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"baseCurrency\": \"{{baseCurrency}}\",\n  \"targetCurrency\": \"{{targetCurrency}}\",\n  \"rate\": 0.92,\n  \"date\": \"{{endDate}}\",\n  \"providerKey\": \"{{providerKey}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rates",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update By Id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"baseCurrency\": \"{{baseCurrency}}\",\n  \"targetCurrency\": \"{{targetCurrency}}\",\n  \"rate\": 0.93,\n  \"date\": \"{{endDate}}\",\n  \"providerKey\": \"{{providerKey}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/{{rateId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "{{rateId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete By Id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/{{rateId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "{{rateId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By Base Currency",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/currency/{{baseCurrency}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "currency",
+                "{{baseCurrency}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update By Base Currency",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"baseCurrency\": \"{{baseCurrency}}\",\n  \"targetCurrency\": \"{{targetCurrency}}\",\n  \"rate\": 0.92,\n  \"date\": \"{{endDate}}\",\n  \"providerKey\": \"{{providerKey}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/currency/{{baseCurrency}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "currency",
+                "{{baseCurrency}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete By Base Currency",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/rates/currency/{{baseCurrency}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "rates",
+                "currency",
+                "{{baseCurrency}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Frankfurter v2 (Referencia Externa)",
+      "description": "Peticiones directas a la API pública de Frankfurter v2 para comparar contra la caché de SQL Server.",
+      "item": [
+        {
+          "name": "Frankfurter v2 - Rates Range",
+          "auth": {
+            "type": "noauth"
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://api.frankfurter.dev/v2/rates?base=USD&from={{startDate}}&to={{endDate}}&quotes=EUR,GBP,JPY,CHF",
+              "protocol": "https",
+              "host": [
+                "api",
+                "frankfurter",
+                "dev"
+              ],
+              "path": [
+                "v2",
+                "rates"
+              ],
+              "query": [
+                {
+                  "key": "base",
+                  "value": "USD"
+                },
+                {
+                  "key": "from",
+                  "value": "{{startDate}}"
+                },
+                {
+                  "key": "to",
+                  "value": "{{endDate}}"
+                },
+                {
+                  "key": "quotes",
+                  "value": "EUR,GBP,JPY,CHF"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://localhost:7142"
+    },
+    {
+      "key": "authUsername",
+      "value": "admin"
+    },
+    {
+      "key": "authPassword",
+      "value": "admin123"
+    },
+    {
+      "key": "jwt_token",
+      "value": ""
+    },
+    {
+      "key": "jwt_exp_ms",
+      "value": "0"
+    },
+    {
+      "key": "rateId",
+      "value": "1"
+    },
+    {
+      "key": "baseCurrency",
+      "value": "CLP"
+    },
+    {
+      "key": "targetCurrency",
+      "value": "MXN"
+    },
+    {
+      "key": "quotes",
+      "value": "AUD,BRL,CAD,CHF,EUR,GBP,JPY,MXN,USD"
+    },
+    {
+      "key": "startDate",
+      "value": "2026-06-26"
+    },
+    {
+      "key": "endDate",
+      "value": "2026-12-26"
+    },
+    {
+      "key": "range6mStart",
+      "value": "2026-06-26"
+    },
+    {
+      "key": "range1yStart",
+      "value": "2025-12-26"
+    },
+    {
+      "key": "range3yStart",
+      "value": "2023-12-26"
+    },
+    {
+      "key": "rangeMaxStart",
+      "value": "2016-12-26"
+    },
+    {
+      "key": "previousDate",
+      "value": "2026-12-23"
+    },
+    {
+      "key": "currentDate",
+      "value": "2026-12-26"
+    },
+    {
+      "key": "amount",
+      "value": "1014994.75"
+    },
+    {
+      "key": "providerKey",
+      "value": "ECB"
+    }
+  ]
+}
